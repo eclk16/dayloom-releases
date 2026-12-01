@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-title="legal.privacy">
+<html lang="en" data-title="legal.privacy" class="free-period">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Dayloom</title>
-<meta name="description" content="How Dayloom handles personal data: what stays on your Mac, what is stored for accounts and teams, and how AI features and payments work.">
+<meta name="description" content="How Dayloom handles personal data: what stays on your Mac, what is end-to-end encrypted, what is stored in readable form, and how AI features work.">
 <link rel="canonical" href="https://eclk16.github.io/dayloom-releases/legal/privacy.html">
 <meta property="og:title" content="Privacy Policy · Dayloom">
 <meta property="og:image" content="https://eclk16.github.io/dayloom-releases/assets/og.png">
@@ -48,7 +48,7 @@ var j=document.createElement("script");j.id="i18n-"+l;j.src="../i18n/"+l+".js";j
 <!--[/header]-->
 <main id="main" class="page legal">
 <p class="langnote" data-i="legal.langnote">The legal documents are available in Turkish and English.</p>
-<div data-lang="tr"><h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1><div class="upd">Son güncelleme: 25 Kasım 2026</div>
+<div data-lang="tr"><h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1><div class="upd">Son güncelleme: 1 Aralık 2026</div>
 
 <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında, Dayloom uygulamasını ve bu web sitesini kullanırken kişisel verilerinizin nasıl işlendiğini açıklar. Veri sorumlusu aşağıda bilgileri yer alan satıcıdır.</p>
 <div class="box">
@@ -61,25 +61,40 @@ var j=document.createElement("script");j.id="i18n-"+l;j.src="../i18n/"+l+".js";j
 <div class="opt" hidden><b>KEP</b><span data-seller="kep"></span></div>
 </div>
 <h2>1. Hesapsız kullanım</h2>
-<p>Dayloom hesap açmadan kullanılabilir. Bu durumda planlarınız, görevleriniz, süre kayıtlarınız ve ayarlarınız yalnızca kendi Mac’inizde saklanır; bize gönderilmez.</p>
-<h2>2. Hesap ve ekip özellikleri</h2>
-<p>Hesap açarsanız ya da bir ekibe katılırsanız şu veriler bulut veritabanımızda (Supabase altyapısı) saklanır: ad soyad, e-posta adresi, şifrenizin geri döndürülemez özeti, ekip ve rol bilgileri, ekip içinde paylaşılan projeler, müşteriler, görevler, dosyalar, süre kayıtları ve etkinlik kayıtları. Bu veriler yalnızca hizmeti sunmak amacıyla ve sözleşmenin ifası hukuki sebebiyle işlenir. Ekip verilerine yalnızca o ekibin yetkili üyeleri erişebilir.</p>
-<h2>3. Yapay zekâ özellikleri</h2>
-<p>“Yapay zekâyla planla”, görev promptları ve Claude Code ile çözme özelliklerini kullandığınızda, yalnızca o işlem için gereken metin ve eklediğiniz dosyalar Anthropic’in Claude hizmetine işlenmek üzere gönderilir. Bu veriler model eğitimi için kullanılmaz. Claude Code çözümleri kendi bilgisayarınızda, sizin bağladığınız klasörde çalışır.</p>
-<h2>4. Ödemeler</h2>
-<p>Ödemeler PayTR Ödeme ve Elektronik Para Kuruluşu A.Ş. altyapısıyla alınır. Kart bilgileriniz bize ulaşmaz ve tarafımızca saklanmaz. Biz yalnızca ödemenin sonucunu, tutarını ve tarihini saklarız.</p>
-<h2>5. Geri bildirim</h2>
-<p>Geri bildirim formunu kullanırsanız yazdıklarınız, eklediğiniz görsel ve videolar, uygulama ve işletim sistemi sürümü ile (isteğe bağlı) e-posta adresiniz, talebinizi değerlendirmek için saklanır.</p>
-<h2>6. Güncellemeler ve teknik veriler</h2>
+<p>Dayloom hesap açmadan kullanılabilir. Bu durumda planlarınız, görevleriniz, süre kayıtlarınız, raporlarınız ve ayarlarınız yalnızca kendi Mac’inizde saklanır; bize gönderilmez.</p>
+<h2>2. Hesap verileri</h2>
+<p>Hesap açarsanız şu veriler bulut veritabanımızda (Supabase altyapısı) saklanır: e-posta adresiniz, şifrenizin geri döndürülemez özeti, adınız ve eklediyseniz kullanıcı adınız, unvanınız ve sosyal bağlantılarınız. Bu veriler okunabilir biçimde saklanır; çünkü giriş yapabilmeniz ve ekibinizin sizi tanıyabilmesi için gereklidir. Bu veriler yalnızca hizmeti sunmak amacıyla ve sözleşmenin ifası hukuki sebebiyle işlenir.</p>
+<h2>3. Ekip verileri</h2>
+<p>Bir ekip kurduğunuzda ya da bir ekibe katıldığınızda, ekibin birlikte çalışabilmesi için şu veriler aynı veritabanında saklanır: ekibin adı ve ayarları, kimin hangi rolle üye olduğu, ekibin müşterileri, projeleri, görevleri, yorumları, süre kayıtları, dosyaları ve etkinlik kayıtları. Ekip verilerine yalnızca o ekibin üyeleri, ekibin belirlediği izinler çerçevesinde erişebilir.</p>
+<h2>4. Uçtan uca şifreleme</h2>
+<p>Ekibin çalışmasının içeriği, gönderilmeden önce Mac’inizde, yalnızca o ekibin üyelerinde bulunan bir anahtarla şifrelenir. Biz yalnızca şifreli hâlini saklarız ve içeriği okuyamayız. Şifrelenenler: müşterilerin adları, iletişim bilgileri, notları, vergi ve adres bilgileri ve etiketleri; projelerin adları, açıklamaları, kodları ve etiketleri; kilometre taşları ve proje güncellemeleri; finans ve ödeme notları; görevlerin başlıkları, açıklamaları, etiketleri, kontrol listeleri ve yorumları ile görevler için üretilen promptlar ve sonuçlar; süre kayıtlarının etiketleri ve notları; yüklenen dosyaların adları ve içerikleri; izin notları; ekibin belirlediği aşama adları; bu metinlerin ekibin etkinlik akışındaki kopyaları.</p>
+<p>Yeni kurulan ekipler baştan şifrelidir. 2.0 sürümünden önce kurulmuş bir ekibin içeriği, ekip liderlerinden biri uygulamada “Bu ekibin verilerini şifrele” seçeneğini kullanana kadar şifrelenmeden saklanır; bu işlemden sonra burada anlatıldığı gibi şifrelenir. Ekibe yeni katılan bir üye, ekibin anahtarına erişimi bir ekip liderinin Dayloom’u açık olduğunda kendiliğinden alır.</p>
+<h2>5. Okunabilir kalan veriler</h2>
+<p>Şu veriler uçtan uca şifrelenmez; çünkü hizmetin çalışması (erişimin denetlenmesi, eşitleme ve raporların toplanması) için gereklidir: hesap e-posta adresleri; profildeki ad, kullanıcı adı, unvan ve sosyal bağlantılar; ekibin adı ve ayarları; üyelikler, roller ve davet kodları; bütün sayılar (tutarlar, ücretler, saatler ve süreler gibi), tarihler, durumlar, renkler ve kimlik numaraları; dosyaların türü ve boyutu; abonelik ve ödeme kayıtları; bize gönderdiğiniz geri bildirimler; açmayı seçtiyseniz herkese açık liderlik tablosunda gösterilenler.</p>
+<h2>6. Hesabınızdaki kişisel verileriniz</h2>
+<p>Giriş yaptığınız sürece kendi günlük planlarınız, Gelen Kutunuz, görevleriniz, süre kayıtlarınız, taşınabilir ayarlarınız ve ilerlemeniz (puan ve rozetler) hesabınıza da kaydedilir; böylece başka bir Mac’te giriş yaptığınızda geri gelir. Bu veriler önce Mac’inizde, bizde bulunmayan bir anahtarla şifrelenir; içeriğini okuyamayız. Yalnızca her kaydın teknik bilgilerini görebiliriz: türü, kimliği (bir günün planında tarihi içerir), boyutu, ne zaman değiştiği ve rastgele bir cihaz etiketi (Mac’inizin adı değil). Bunu Ayarlar’dan kapatabilirsiniz; hesabınızdaki şifreli kopya silinir, Mac’inizdeki her şey olduğu gibi kalır.</p>
+<h2>7. Anahtarlar, parola ve kurtarma</h2>
+<p>Şifreleme anahtarlarınız Mac’inizde oluşturulur ve Mac’inizin Anahtar Zinciri’nde tutulur. Başka bir Mac’te giriş yapabilmeniz için anahtarınızın bir kopyası, parolanızdan türetilen bir anahtarla kilitlenmiş olarak hesabınızda tutulur. Parolanız girişte bir kez kullanılır ve saklanmaz. Verilerinizi açabilecek hiçbir anahtar bizde bulunmaz; verilerinizi sizin için kurtaramayız. Parolanızı kaybeder ve anahtarınızın bulunduğu hiçbir Mac kalmazsa kişisel verilerinizin şifreli kopyası artık açılamaz; ekibe erişiminiz ise bir ekip liderinin Dayloom’u tarafından yeniden verilebilir. Bir ekibin bütün üyeleri hem parolasını hem Mac’ini kaybederse o ekibin şifreli verisi hiç kimse tarafından bir daha açılamaz.</p>
+<h2>8. Yalnızca Mac’inizde kalan veriler</h2>
+<p>Bazı veriler, hesabınız olsa bile Mac’inizden hiç çıkmaz: kod klasörü bağlantıları, Claude Code ayarları ve çalışma kayıtları; proje anahtarları (bir proje için kaydettiğiniz API anahtarları, parolalar ve erişim belirteçleri; macOS Anahtar Zinciri’nde tutulur); takvim seçimleriniz ve Mac’inizin takvimlerinden okunan etkinlikler; kayıtlı raporlar ve kayıtlı görev görünümleri; kişisel görevlerinize eklediğiniz dosyalar; GitHub, Jira ve Linear gibi bağlantıların erişim anahtarları.</p>
+<h2>9. Yapay zekâ özellikleri</h2>
+<p>Yapay zekâ yalnızca siz kullandığınızda çalışır. “Yapay Zekâyla İçe Aktar”ı kullandığınızda ya da bir görev promptu istediğinizde, seçtiğiniz metin, dosya ve görseller, bunların ilgili olabileceği kişi, proje ve müşteri adlarıyla birlikte, yalnızca o istek için işlenmek üzere Mac’inizden sunucumuz aracılığıyla Anthropic’in Claude hizmetine gönderilir. Bu içeriği saklamaz ve kayda geçirmeyiz; yalnızca günlük sınırlar için istek sayılarını tutarız. Sonuç Mac’inize döner; saklanan bir sonuç (örneğin bir görevin promptu) görevin bir parçası olarak, ekibin diğer içeriği gibi saklanır. Bu veriler model eğitimi için kullanılmaz. Akıllı Algılama’yı açarsanız bağlı araçlarınızdan gelen yeni isteklerin metni de aynı şekilde gönderilir. Claude Code çözümleri kendi Mac’inizde, sizin bağladığınız klasörde ve sizin Claude Code kurulumunuzla çalışır.</p>
+<h2>10. Herkese açık liderlik tablosu (isteğe bağlı)</h2>
+<p>Liderlik tablosu, siz açmadıkça kapalıdır. Açarsanız kullanıcı adınız ya da adınız, seviyeniz ve puanınız ile her gün için puanınız, bitirdiğiniz görev sayısı ve günün eksiksiz tamamlanıp tamamlanmadığı saklanır ve gösterilir; sosyal bağlantılarınız yalnızca siz seçerseniz gösterilir. Görev, proje ve müşteri adları hiçbir zaman gönderilmez.</p>
+<h2>11. Ödemeler</h2>
+<p>Şu an bütün özellikler ücretsizdir ve ödeme alınmamaktadır. Ödeme alındığında ödemeler PayTR Ödeme ve Elektronik Para Kuruluşu A.Ş. altyapısıyla alınır. Kart bilgileriniz bize ulaşmaz ve tarafımızca saklanmaz. Biz yalnızca ödemenin sonucunu, tutarını ve tarihini saklarız.</p>
+<h2>12. Geri bildirim</h2>
+<p>Geri bildirim formunu kullanırsanız yazdıklarınız, eklediğiniz görsel ve videolar, uygulama ve işletim sistemi sürümü ile (isteğe bağlı) e-posta adresiniz, talebinizi değerlendirmek için saklanır. Geri bildirimler, okuyabilmemiz için uçtan uca şifrelenmez.</p>
+<h2>13. Güncellemeler ve teknik veriler</h2>
 <p>Uygulama, güncelleme olup olmadığını GitHub üzerinden kontrol eder. Kötüye kullanımı önlemek için bazı işlemlerde IP adresiniz ve rastgele bir cihaz kimliği günlük sınırlar için geçici olarak kullanılır.</p>
-<h2>7. Aktarım</h2>
+<h2>14. Aktarım</h2>
 <p>Veriler yalnızca yukarıdaki hizmet sağlayıcılara (Supabase, Anthropic, PayTR, GitHub) hizmetin sunulması için gerekli ölçüde aktarılır. Bu sağlayıcıların bir kısmı yurt dışında bulunduğundan aktarım KVKK’nın 9. maddesi kapsamında açık rızanıza dayanır; hesap oluşturarak ve ilgili özellikleri kullanarak bu aktarıma onay vermiş olursunuz.</p>
-<h2>8. Saklama ve silme</h2>
+<h2>15. Saklama ve silme</h2>
 <p>Hesap verileriniz hesabınız açık kaldığı sürece saklanır. Hesabınızın ve verilerinizin silinmesini istediğinizde iletişim adresimize yazmanız yeterlidir; yasal saklama yükümlülükleri (ör. fatura kayıtları) saklıdır.</p>
-<h2>9. Haklarınız</h2>
+<h2>16. Haklarınız</h2>
 <p>KVKK’nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, itiraz etme ve zarara uğramanız hâlinde tazminat talep etme haklarına sahipsiniz. Başvurularınızı iletişim e-posta adresimize gönderebilirsiniz; en geç 30 gün içinde yanıtlanır.</p>
 </div>
-<div data-lang="en"><h1>Privacy Policy</h1><div class="upd">Last updated: 25 November 2026</div>
+<div data-lang="en"><h1>Privacy Policy</h1><div class="upd">Last updated: 1 December 2026</div>
 
 <p>This policy explains how personal data is processed when you use the Dayloom app and this website. The data controller is the seller below.</p>
 <div class="box">
@@ -91,15 +106,22 @@ var j=document.createElement("script");j.id="i18n-"+l;j.src="../i18n/"+l+".js";j
 <div hidden><b>Phone</b><span data-seller="phone"></span></div>
 <div class="opt" hidden><b>KEP</b><span data-seller="kep"></span></div>
 </div>
-<h2>1. Using Dayloom without an account</h2><p>Your plans, tasks, time entries and settings stay on your Mac and are not sent to us.</p>
-<h2>2. Accounts and teams</h2><p>If you create an account or join a team, we store your name, email, a one-way hash of your password, team and role information, and the projects, clients, tasks, files, time entries and activity shared within your team, in our cloud database (Supabase). Only authorised members of a team can access its data.</p>
-<h2>3. AI features</h2><p>When you use Plan with AI, task prompts or Claude Code solving, only the text and files needed for that action are sent to Anthropic’s Claude service. They are not used to train models. Claude Code runs on your own computer, in the folder you connect.</p>
-<h2>4. Payments</h2><p>Payments are processed by PayTR. Your card details never reach us; we store only the result, amount and date of a payment.</p>
-<h2>5. Feedback</h2><p>Feedback you send (text, images, videos, app and OS version and, optionally, your email) is stored so we can review it.</p>
-<h2>6. Updates and technical data</h2><p>The app checks GitHub for updates. To prevent abuse, your IP address and a random device identifier are used briefly for daily limits.</p>
-<h2>7. Transfers</h2><p>Data is shared only with the providers above (Supabase, Anthropic, PayTR, GitHub), as far as needed to provide the service.</p>
-<h2>8. Retention and deletion</h2><p>Account data is kept while your account is open. Email us to delete your account and data, subject to legal record-keeping duties.</p>
-<h2>9. Your rights</h2><p>You can ask whether your data is processed, request access, correction or deletion, and object. Write to our contact email; we reply within 30 days.</p>
+<h2>1. Using Dayloom without an account</h2><p>Dayloom can be used without an account. Your plans, tasks, time entries, reports and settings then stay on your Mac and are not sent to us.</p>
+<h2>2. Account data</h2><p>If you create an account, we store the following in our cloud database (Supabase): your email address, a one-way hash of your password, your name and, if you add them, your username, title and social links. This data is stored in readable form, because it is needed to sign you in and to show your team who you are.</p>
+<h2>3. Team data</h2><p>When you create or join a team, the following is stored in the same database so that the team can work together: the team’s name and settings, who is a member and in which role, and the team’s clients, projects, tasks, comments, time entries, files and activity. Only members of a team can access its data, within the permissions the team has set.</p>
+<h2>4. End-to-end encryption</h2><p>The content of a team’s work is encrypted on your Mac before it is sent, with a key that only the members of that team hold. We store only the encrypted form and cannot read it. This covers: the names, contact details, notes, tax and address details and tags of clients; the names, descriptions, codes and tags of projects; milestones and project updates; finance and payment notes; the titles, descriptions, tags, checklists and comments of tasks, and the prompts and results produced for them; the labels and notes of time entries; the names and contents of uploaded files; notes on away days; the stage names a team chooses; and the copies of these texts in the team’s activity feed.</p><p>A new team is encrypted from the start. The content of a team created before version 2.0 is stored without this encryption until one of its team leads chooses “Encrypt this team’s data” in the app; after that it is encrypted as described here. A member who joins a team receives access to the team’s key automatically when a team lead’s Dayloom is open.</p>
+<h2>5. What stays readable</h2><p>The following is not end-to-end encrypted, because the service needs it in order to work (to control access, to sync, and to add up reports): account email addresses; profile names, usernames, titles and social links; the team’s name and settings; memberships, roles and invite codes; all numbers (such as amounts, rates, hours and durations), dates, statuses, colours and identifiers; the type and size of files; subscription and payment records; feedback you send us; and, if you opt in, what is shown on the public leaderboard.</p>
+<h2>6. Your personal data in your account</h2><p>While you are signed in, your own daily plans, Inbox, tasks, time entries, portable settings and progress (points and badges) are also saved to your account, so that they come back when you sign in on another Mac. They are encrypted on your Mac first, with a key that we do not have; we cannot read them. We can see only the technical details of each record: its type, its identifier (which for a day’s plan includes the date), its size, when it changed, and a random device label (not your Mac’s name). You can turn this off in Settings; the encrypted copy in your account is then deleted, and everything on your Mac stays as it is.</p>
+<h2>7. Keys, passwords and recovery</h2><p>Your encryption keys are created on your Mac and kept in its Keychain. So that you can sign in on another Mac, a copy of your key is kept in your account, locked with a key derived from your password. Your password is used once at sign-in and is not stored. We hold no key that can open your data, and we cannot recover it for you. If you lose your password and no Mac still holds your key, the encrypted copy of your personal data can no longer be opened; your access to a team can be given again by a team lead’s Dayloom. If every member of a team loses both their password and their Macs, that team’s encrypted data cannot be opened again by anyone.</p>
+<h2>8. Data that stays only on your Mac</h2><p>Some data never leaves your Mac, even when you have an account: links to code folders, Claude Code settings and run records; project keys (the API keys, passwords and tokens you save for a project, which are kept in the macOS Keychain); your calendar choices and the events read from your Mac’s calendars; saved reports and saved task views; files attached to your personal tasks; and the access keys of connections such as GitHub, Jira and Linear.</p>
+<h2>9. AI features</h2><p>AI runs only when you use it. When you use Import with AI or ask for a task prompt, the text, files and images you choose, together with the names of the people, projects and clients they may refer to, are sent from your Mac through our server to Anthropic’s Claude service, to be processed for that one request. We do not store or log this content; we keep only counts of requests, for the daily limits. The result returns to your Mac; a result that is kept (for example a task’s prompt) is saved as part of the task, like the rest of the team’s content. This data is not used to train models. If you turn on Smart detection, the text of new requests from your connected tools is sent in the same way. Claude Code runs on your own Mac, in the folder you connect, with your own Claude Code setup.</p>
+<h2>10. Public leaderboard (optional)</h2><p>The leaderboard is off unless you turn it on. If you do, we store and show your username or name, your level and points and, for each day, your points, the number of tasks you finished and whether the day was completed in full; your social links are shown only if you choose so. Task, project and client names are never sent.</p>
+<h2>11. Payments</h2><p>At present every feature is free and no payment is taken. When payments are taken, they are processed by PayTR. Your card details never reach us; we store only the result, amount and date of a payment.</p>
+<h2>12. Feedback</h2><p>Feedback you send (text, images, videos, app and OS version and, optionally, your email) is stored so we can review it. Feedback is not end-to-end encrypted, so that we can read it.</p>
+<h2>13. Updates and technical data</h2><p>The app checks GitHub for updates. To prevent abuse, your IP address and a random device identifier are used briefly for daily limits.</p>
+<h2>14. Transfers</h2><p>Data is shared only with the providers above (Supabase, Anthropic, PayTR, GitHub), as far as needed to provide the service.</p>
+<h2>15. Retention and deletion</h2><p>Account data is kept while your account is open. Email us to delete your account and data, subject to legal record-keeping duties.</p>
+<h2>16. Your rights</h2><p>You can ask whether your data is processed, request access, correction or deletion, and object. Write to our contact email; we reply within 30 days.</p>
 </div>
 </main>
 <!--[footer]-->
@@ -107,7 +129,7 @@ var j=document.createElement("script");j.id="i18n-"+l;j.src="../i18n/"+l+".js";j
   <div class="wrap ft">
     <div>
       <a class="brand" href="../"><img src="../assets/icon-64.png" width="32" height="32" alt="" loading="lazy">Dayloom</a>
-      <p data-i="footer.tagline">A day planner for Mac.</p>
+      <p data-i="footer.tagline">Clients, projects, time and tasks on your Mac.</p>
       <p data-i="hero.meta">Free · macOS 14 or later · No account needed</p>
       <p data-i="footer.by">Made by Emre Çolak</p>
     </div>
@@ -126,8 +148,6 @@ var j=document.createElement("script");j.id="i18n-"+l;j.src="../i18n/"+l+".js";j
       <ul>
         <li><a href="../legal/privacy.html" data-i="legal.privacy">Privacy</a></li>
         <li><a href="../legal/terms.html" data-i="legal.terms">Terms of Use</a></li>
-        <li><a href="../legal/distance-sales.html" data-i="legal.sales">Distance Sales Agreement</a></li>
-        <li><a href="../legal/refund.html" data-i="legal.refund">Cancellation &amp; Refunds</a></li>
       </ul>
     </div>
     <div>
@@ -141,7 +161,6 @@ var j=document.createElement("script");j.id="i18n-"+l;j.src="../i18n/"+l+".js";j
   </div>
   <div class="wrap ft-bottom">
     <span>© 2026 Dayloom · <span id="seller"></span></span>
-    <span class="ft-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><span data-i="footer.pay">Card payments by PayTR</span> · VISA · Mastercard · Troy</span></span>
   </div>
 </footer>
 <script src="../legal/seller.js" defer></script>
