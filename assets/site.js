@@ -72,6 +72,17 @@
     sel.addEventListener('change', function () { setLang(sel.value); });
   }
 
+  // Theme: dark unless the visitor chose light
+  var tb = D.getElementById('theme'), tc = D.querySelector('meta[name="theme-color"]');
+  function paint() { if (tc) tc.content = html.getAttribute('data-theme') === 'light' ? '#f7f6fc' : '#0b0a12'; }
+  paint();
+  if (tb) tb.addEventListener('click', function () {
+    var light = html.getAttribute('data-theme') !== 'light';
+    if (light) html.setAttribute('data-theme', 'light'); else html.removeAttribute('data-theme');
+    try { localStorage.setItem('dayloom-theme', light ? 'light' : 'dark'); } catch (e) {}
+    paint();
+  });
+
   // Seller line in the footer (empty fields are skipped)
   var S = W.DAYLOOM_SELLER || {}, sl = D.getElementById('seller');
   if (sl) [S.name, S.address, S.email, S.phone].filter(Boolean).forEach(function (v, i) {

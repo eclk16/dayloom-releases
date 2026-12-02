@@ -11,8 +11,7 @@
 <!--[head]-->
 <link rel="icon" type="image/png" href="../assets/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b0a12">
 <link rel="stylesheet" href="../assets/site.css">
 <script>
 window.DAYLOOM_ROOT="../";(function(){var d=document.documentElement,A=["en","tr","de","fr","es","pt","id","zh-Hans","ja","ko","ar","ur","ru","hi","bn","vi"],l=null,q=(location.search.match(/[?&]lang=([A-Za-z-]+)/)||[])[1];
@@ -20,6 +19,7 @@ function ok(x){return x&&A.indexOf(x)>=0}
 if(ok(q)){l=q;try{localStorage.setItem("dayloom-lang",q)}catch(e){}}
 if(!l){try{var s=localStorage.getItem("dayloom-lang");if(ok(s))l=s}catch(e){}}
 if(!l){var p=navigator.languages||[navigator.language||"en"];for(var i=0;i<p.length&&!l;i++){var c=(p[i]||"").toLowerCase();if(c.indexOf("zh")===0)l="zh-Hans";else if(ok(c.split("-")[0]))l=c.split("-")[0]}}
+try{if(localStorage.getItem("dayloom-theme")==="light")d.setAttribute("data-theme","light")}catch(e){}
 l=l||"en";window.DAYLOOM_LANG=l;d.lang=l;d.dir=(l==="ar"||l==="ur")?"rtl":"ltr";
 if(l!=="en"){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}
 var u=navigator.userAgent,mac=/Macintosh/.test(u)&&!/iPhone|iPad|iPod|Android/.test(u)&&!(navigator.maxTouchPoints>1);if(!mac)d.classList.add("not-mac");
@@ -32,18 +32,19 @@ var j=document.createElement("script");j.id="i18n-"+l;j.src="../i18n/"+l+".js";j
 <!--[header]-->
 <a class="skip" href="#main" data-i="a11y.skip">Skip to content</a>
 <header class="top">
-  <div class="wrap nav">
+  <div class="wrap"><div class="nav">
     <a class="brand" href="../"><img src="../assets/icon-64.png" width="32" height="32" alt="">Dayloom</a>
-    <span class="spacer"></span>
     <nav class="links" data-aria="a11y.menu" aria-label="Main navigation">
       <a class="link" href="../#how" data-i="nav.how">How it works</a>
       <a class="link" href="../#features" data-i="nav.features">Features</a>
       <a class="link" href="../#pricing" data-i="nav.pricing">Pricing</a>
       <a class="link" href="../#faq" data-i="nav.faq">Questions</a>
     </nav>
+    <span class="spacer"></span>
     <select class="lang" id="lang" data-aria="a11y.lang" aria-label="Language"></select>
+    <button type="button" class="themebtn" id="theme" data-aria="a11y.theme" aria-label="Switch between dark and light"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg></button>
     <a class="btn primary sm" data-dl href="https://github.com/eclk16/dayloom-releases/releases/latest/download/Dayloom.dmg"><span data-i="nav.download">Download</span></a>
-  </div>
+  </div></div>
 </header>
 <!--[/header]-->
 <main id="main" class="page legal">
