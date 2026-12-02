@@ -74,7 +74,7 @@
 
   // Theme: dark unless the visitor chose light
   var tb = D.getElementById('theme'), tc = D.querySelector('meta[name="theme-color"]');
-  function paint() { if (tc) tc.content = html.getAttribute('data-theme') === 'light' ? '#f7f6fc' : '#0b0a12'; }
+  function paint() { if (tc) tc.content = html.getAttribute('data-theme') === 'light' ? '#faf7f6' : '#0e0b0c'; }
   paint();
   if (tb) tb.addEventListener('click', function () {
     var light = html.getAttribute('data-theme') !== 'light';

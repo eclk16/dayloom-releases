@@ -39,7 +39,7 @@
 <!--[head]-->
 <link rel="icon" type="image/png" href="assets/icon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0b0a12">
+<meta name="theme-color" content="#0e0b0c">
 <link rel="stylesheet" href="assets/site.css">
 <script>
 window.DAYLOOM_ROOT="";(function(){var d=document.documentElement,A=["en","tr","de","fr","es","pt","id","zh-Hans","ja","ko","ar","ur","ru","hi","bn","vi"],l=null,q=(location.search.match(/[?&]lang=([A-Za-z-]+)/)||[])[1];
@@ -95,13 +95,12 @@ html[dir="rtl"] .pill { padding: 5px 5px 5px 14px; } html[dir="rtl"] .pill i { t
 .stage { position: relative; margin: 72px auto 0; max-width: 1120px; padding-bottom: 56px; }
 .stage::before { content: ""; position: absolute; z-index: -1; inset: 16% -9% 0; border-radius: 0 0 44px 44px;
   background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 46px),
-              linear-gradient(180deg, transparent 0%, #3a22b8 45%, #6a48f5 100%);
+              linear-gradient(180deg, transparent 0%, var(--stage1) 45%, var(--stage2) 100%);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 42%); mask-image: linear-gradient(180deg, transparent, #000 42%); }
 .stage::after { content: ""; position: absolute; z-index: -1; inset: -6% 6% 30%; background: radial-gradient(50% 60% at 50% 60%, var(--glow), transparent 72%); filter: blur(40px); }
 .stage.compact { max-width: 400px; margin-top: 44px; }
-.shot { width: 100%; border-radius: 20px; border: 7px solid #262140; outline: 1px solid rgba(181,166,255,.55); background: var(--card);
+.shot { width: 100%; border-radius: 20px; border: 7px solid var(--bezel); outline: 1px solid var(--rim); background: var(--card);
   box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 50px 120px -30px rgba(0,0,0,.85), 0 0 90px -20px var(--glow); }
-:root[data-theme="light"] .shot { border-color: #1d1933; }
 
 /* How it works */
 .step { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
@@ -143,10 +142,9 @@ html[dir="rtl"] .pill { padding: 5px 5px 5px 14px; } html[dir="rtl"] .pill i { t
 .fl { grid-area: list; display: grid; gap: 6px; }
 .zoom { position: relative; display: block; width: 100%; aspect-ratio: 16 / 11.5; padding: 0; border: 1px solid var(--line2); border-radius: 28px; cursor: zoom-in; font: inherit; color: inherit; overflow: hidden;
   background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 40px),
-              radial-gradient(90% 80% at 50% 110%, #6a48f5, transparent 70%),
-              linear-gradient(180deg, #17132b, #2a1c7a);
+              radial-gradient(90% 80% at 50% 115%, var(--stage2), transparent 70%),
+              linear-gradient(180deg, var(--frame1), var(--frame2));
   box-shadow: 0 40px 100px -40px var(--glow); }
-:root[data-theme="light"] .zoom { background: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 1px, transparent 1px 40px), linear-gradient(180deg, #e7e1ff, #a995ff); }
 /* The picture fills the frame minus its padding; the image is scaled down to fit both ways and never scaled up. */
 .zoom picture { position: absolute; inset: clamp(14px, 3vw, 36px); display: flex; align-items: center; justify-content: center; }
 .zoom img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 12px; border: 1px solid rgba(255,255,255,.2);
@@ -242,13 +240,13 @@ html.pay-open [data-pay="soon"] { display: none !important; }
 /* Final call to action: a lit panel */
 .final { text-align: center; padding: 40px 0 110px; border-top: 0; background: none; }
 .final .wrap > .panel { position: relative; overflow: hidden; padding: 84px 24px 76px; border-radius: 44px; border: 1px solid color-mix(in srgb, var(--accent2) 45%, var(--line));
-  background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 46px), radial-gradient(80% 90% at 50% 120%, #6a48f5, transparent 70%), linear-gradient(180deg, #131027, #24196b); color: #fff; }
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 46px), radial-gradient(80% 90% at 50% 125%, #f2625a, transparent 70%), linear-gradient(180deg, #1b1114, #641a36); color: #fff; }
 .final h2 { font-size: clamp(34px, 5.6vw, 68px); max-width: 860px; margin-inline: auto; }
 .final .icon { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 28px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.8); }
 .final .sub { margin: 0 auto 32px; color: rgba(255,255,255,.76); }
 .final .meta { color: rgba(255,255,255,.66); }
-.final .btn.primary { background: #fff; color: #17132b; border-color: #fff; box-shadow: 0 20px 50px -18px rgba(0,0,0,.7); }
-.final .btn.primary .arr { background: rgba(23,19,43,.1); }
+.final .btn.primary { background: #fff; color: #1b1114; border-color: #fff; box-shadow: 0 20px 50px -18px rgba(0,0,0,.7); }
+.final .btn.primary .arr { background: rgba(27,17,20,.1); }
 .final .btn.ghost { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.28); color: #fff; }
 .final .nonmac-note { color: var(--text); }
 
