@@ -110,6 +110,21 @@ footer.site { border-top: 1px solid var(--line); background: var(--bg2); color: 
 .ft-bottom a { color: inherit; }
 .ft-pay { display: inline-flex; align-items: center; gap: 8px; }
 .ft-pay svg { width: 14px; height: 14px; }
+/* Family strip: the maker's site and its other apps (partials/footer.html) */
+footer.site .fam { border-top: 1px solid var(--line); padding-top: 22px; padding-bottom: 26px; }
+.fam-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 18px; margin-bottom: 12px; }
+.fam h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--text); margin: 0; font-weight: 650; }
+.fam-site { display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.fam-site:hover { text-decoration: underline; }
+.fam-site svg { width: 14px; height: 14px; flex: none; }
+[dir="rtl"] .fam-site svg { transform: scaleX(-1); }
+.fam-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fam-card { display: flex; align-items: center; gap: 14px; height: 100%; padding: 12px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--muted); text-decoration: none; transition: border-color .15s, background-color .15s; }
+.fam-card:hover { border-color: var(--line2); background: var(--card2); }
+.fam-card img { width: 44px; height: 44px; flex: none; border-radius: 10px; }
+.fam-text { display: grid; gap: 1px; min-width: 0; font-size: 13.5px; line-height: 1.45; }
+.fam-text b { color: var(--text); font-size: 15px; font-weight: 650; }
+@media (max-width: 700px) { .fam-list { grid-template-columns: 1fr; } }
 @media (max-width: 960px) {
   .nav .links { display: none; }
   .ft { grid-template-columns: 1fr 1fr; }
