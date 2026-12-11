@@ -129,3 +129,38 @@ html[dir="rtl"] .kicker, html[dir="rtl"] .ft h2, html[dir="rtl"] .step .n, html[
   html { scroll-behavior: auto; }
   .btn { transition: none; } .btn:hover { transform: none; }
 }
+
+/* Screenshot gallery. Any button with data-zoom opens it (assets/lightbox.js; markup in tools/partials/lightbox.html).
+   The overlay is dark in both themes, so its colours do not follow the theme. */
+[data-zoom] { cursor: zoom-in; }
+.shot-zoom { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; border-radius: 20px; }
+dialog.lightbox { --focus: #ff9aa5; position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(10,7,9,.9); color: #f8f4f4; color-scheme: dark;
+  overflow: hidden; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
+dialog.lightbox[open] { display: grid; grid-template: "count count close" 64px "prev stage next" minmax(0, 1fr) "cap cap cap" auto / 84px minmax(0, 1fr) 84px; animation: lb-in .2s ease; }
+dialog.lightbox::backdrop { background: transparent; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: lb-in .2s ease; }
+@keyframes lb-in { from { opacity: 0; } }
+.lb-count { grid-area: count; align-self: center; padding-inline-start: 26px; font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.74); }
+.lb-btn { place-self: center; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; transition: background .15s; }
+.lb-btn:hover { background: rgba(255,255,255,.2); }
+.lb-btn:focus-visible { border-radius: 50%; }
+.lb-btn[hidden] { display: none; }
+.lb-btn svg { width: 20px; height: 20px; }
+.lb-x { grid-area: close; } .lb-prev { grid-area: prev; } .lb-next { grid-area: next; }
+html[dir="rtl"] .lb-prev svg, html[dir="rtl"] .lb-next svg { transform: scaleX(-1); }
+.lb-stage { grid-area: stage; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+/* Never wider than the file itself, and always whole inside the stage. */
+.lb-img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 12px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.6); transition: opacity .18s ease; }
+@supports (width: 1cqw) { .lb-img { max-width: none; max-height: none; width: min(var(--w, 100cqw), 100cqw, 100cqh * var(--r, 1.5)); aspect-ratio: var(--r, auto); } }
+.lb-img.wait { opacity: .35; }
+.lb-cap { grid-area: cap; justify-self: center; box-sizing: border-box; max-width: 780px; min-height: 76px; margin: 0; padding: 16px 24px 22px; text-align: center; font-size: 15px; line-height: 1.45; color: rgba(255,255,255,.86); text-wrap: balance; }
+@media (max-width: 640px) {
+  dialog.lightbox[open] { grid-template: "count close" 56px "stage stage" minmax(0, 1fr) "cap cap" auto "prev next" 64px / minmax(0, 1fr) minmax(0, 1fr); }
+  .lb-count { padding-inline-start: 18px; }
+  .lb-x { justify-self: end; margin-inline-end: 10px; }
+  .lb-prev { justify-self: end; align-self: start; margin-inline-end: 10px; } .lb-next { justify-self: start; align-self: start; margin-inline-start: 10px; }
+  .lb-stage { padding-inline: 10px; }
+  .lb-img { border-radius: 8px; }
+  .lb-cap { min-height: 82px; padding: 12px 18px 14px; font-size: 14px; }
+}
+@media (max-height: 520px) { .lb-cap { min-height: 0; padding-block: 8px 10px; font-size: 13.5px; } dialog.lightbox[open] { grid-template-rows: 52px minmax(0, 1fr) auto; } }
+@media (prefers-reduced-motion: reduce) { dialog.lightbox[open], dialog.lightbox::backdrop { animation: none; } .lb-img, .lb-btn { transition: none; } }

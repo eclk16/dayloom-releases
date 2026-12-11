@@ -59,7 +59,7 @@ var j=document.createElement("script");j.id="i18n-"+l;j.src="i18n/"+l+".js";j.as
 (function(){var l=window.DAYLOOM_LANG==="tr"?"tr":"en",M=window.matchMedia,m=M&&M("(max-width:600px)").matches,k=document.documentElement.getAttribute("data-theme")==="light"?"panel":"panel-dark",b="shots/"+l+"/";
 var H=m?{ss:b+k+"-400.webp 400w, "+b+k+"-800.webp 800w",src:b+k+".png",w:400,h:387,alt:"alt."+k,sizes:"(max-width: 440px) 92vw, 400px"}:{ss:b+"home-720.webp 720w, "+b+"home-1120.webp 1120w, "+b+"home-2240.webp 2240w",src:b+"home.png",w:1120,h:720,alt:"alt.home",sizes:"(max-width: 1160px) 94vw, 1120px"};
 var p=document.createElement("link");p.rel="preload";p.as="image";p.type="image/webp";p.setAttribute("imagesrcset",H.ss);p.setAttribute("imagesizes",H.sizes);p.setAttribute("fetchpriority","high");document.head.appendChild(p);
-window.DAYLOOM_HERO=function(){var pic=document.getElementById("heroPic"),s=pic.querySelector("source"),i=pic.querySelector("img");s.sizes=H.sizes;s.srcset=H.ss;i.width=H.w;i.height=H.h;i.setAttribute("data-alt",H.alt);i.setAttribute("data-hero",m?"panel":"home");i.src=H.src;if(m)pic.parentNode.classList.add("compact")}})();
+window.DAYLOOM_HERO=function(){var pic=document.getElementById("heroPic"),s=pic.querySelector("source"),i=pic.querySelector("img");s.sizes=H.sizes;s.srcset=H.ss;i.width=H.w;i.height=H.h;i.setAttribute("data-alt",H.alt);i.setAttribute("data-hero",m?"panel":"home");i.src=H.src;if(m)pic.closest(".stage").classList.add("compact")}})();
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dayloom","description":"Dayloom is a Mac app for individuals and teams to manage clients, projects, team, time and tasks simply. Plan your day, track time and build reports.","url":"https://eclk16.github.io/dayloom-releases/","downloadUrl":"https://github.com/eclk16/dayloom-releases/releases/latest/download/Dayloom.dmg","releaseNotes":"https://github.com/eclk16/dayloom-releases/releases","image":"https://eclk16.github.io/dayloom-releases/assets/og.png","screenshot":"https://eclk16.github.io/dayloom-releases/shots/en/home.png","applicationCategory":"ProductivityApplication","operatingSystem":"macOS 14 or later","inLanguage":["en","tr","de","fr","es","pt","id","zh-Hans","ja","ko","ar","ur","ru","hi","bn","vi"],"author":{"@type":"Person","name":"Emre Çolak"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}]}
@@ -162,10 +162,6 @@ button.fc:hover { background: color-mix(in srgb, var(--card) 80%, transparent); 
 .fh b { font-size: 16px; font-weight: 650; }
 .fd { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 .fc:not(.on):not(.plain) .fd { display: none; }
-dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(1400px, 94vw); max-height: 92vh; overflow: visible; }
-dialog.lightbox::backdrop { background: rgba(6,5,12,.8); backdrop-filter: blur(6px); }
-dialog.lightbox img { max-width: min(1400px, 94vw); max-height: 88vh; width: auto; height: auto; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.6); background: #fff; }
-dialog.lightbox .x { position: absolute; top: -14px; inset-inline-end: -14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line2); cursor: pointer; background: var(--card); color: var(--text); font-size: 22px; line-height: 1; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
 
 /* Why + comparison */
 .cmp-wrap { margin-top: 72px; }
@@ -346,7 +342,7 @@ html.rv-on .rv.in { opacity: 1; transform: none; }
     <p class="meta" data-i="hero.meta">Free · macOS 14 or later · No account needed</p>
     <p class="meta nonmac-only" style="margin-top:6px"><a href="https://github.com/eclk16/dayloom-releases/releases/latest/download/Dayloom.dmg" data-i="nonmac.anyway">Download the Mac app anyway</a></p>
     <div class="stage">
-      <picture data-manual id="heroPic"><source type="image/webp"><img class="shot" width="1120" height="720" alt="Dayloom’s Home screen with today’s plan, time tracking, level and Inbox" data-alt="alt.home" fetchpriority="high" decoding="async"></picture>
+      <button type="button" class="shot-zoom" data-zoom data-aria="sc.zoom" aria-label="Enlarge screenshot"><picture data-manual id="heroPic"><source type="image/webp"><img class="shot" width="1120" height="720" alt="Dayloom’s Home screen with today’s plan, time tracking, level and Inbox" data-alt="alt.home" fetchpriority="high" decoding="async"></picture></button>
       <script>DAYLOOM_HERO()</script>
       <noscript><img class="shot" src="shots/en/home.png" width="1120" height="720" alt="Dayloom’s Home screen with today’s plan, time tracking, level and Inbox"></noscript>
     </div>
@@ -414,7 +410,7 @@ html.rv-on .rv.in { opacity: 1; transform: none; }
         <p class="sub" data-i="cat.plan.sub">Write down the day’s tasks in the morning. Dayloom spreads them across your work hours according to how long each one is, around meetings and your lunch break.</p>
       </div>
       <div class="sc-stage">
-        <button type="button" class="zoom" data-aria="sc.zoom" aria-label="Enlarge screenshot">
+        <button type="button" class="zoom" data-zoom data-aria="sc.zoom" aria-label="Enlarge screenshot">
           <picture data-shot="today"><source type="image/webp" srcset="shots/en/today-720.webp 720w, shots/en/today-1120.webp 1120w, shots/en/today-2240.webp 2240w" sizes="(max-width: 980px) min(92vw, 1120px), min(620px, 1120px)"><img src="shots/en/today.png" width="1120" height="720" alt="Today screen with the day’s plan and the Now card" data-alt="alt.today" loading="lazy" decoding="async"></picture>
         </button>
       </div>
@@ -437,7 +433,7 @@ html.rv-on .rv.in { opacity: 1; transform: none; }
         <p class="sub" data-i="cat.tasks.sub">See the team’s tasks as a list or as a board, with everything a task needs attached to it. Your daily plan takes its tasks from here.</p>
       </div>
       <div class="sc-stage">
-        <button type="button" class="zoom" data-aria="sc.zoom" aria-label="Enlarge screenshot">
+        <button type="button" class="zoom" data-zoom data-aria="sc.zoom" aria-label="Enlarge screenshot">
           <picture data-shot="tasks"><source type="image/webp" srcset="shots/en/tasks-720.webp 720w, shots/en/tasks-1280.webp 1280w, shots/en/tasks-2560.webp 2560w" sizes="(max-width: 980px) min(92vw, 1280px), min(620px, 1280px)"><img src="shots/en/tasks.png" width="1280" height="760" alt="Tasks board with the stages To do, In progress, In review and Done" data-alt="alt.tasks" loading="lazy" decoding="async"></picture>
         </button>
       </div>
@@ -459,7 +455,7 @@ html.rv-on .rv.in { opacity: 1; transform: none; }
         <p class="sub" data-i="cat.work.sub">Record how you work with each client, and see where every project stands at a glance.</p>
       </div>
       <div class="sc-stage">
-        <button type="button" class="zoom" data-aria="sc.zoom" aria-label="Enlarge screenshot">
+        <button type="button" class="zoom" data-zoom data-aria="sc.zoom" aria-label="Enlarge screenshot">
           <picture data-shot="client"><source type="image/webp" srcset="shots/en/client-720.webp 720w, shots/en/client-920.webp 920w, shots/en/client-1840.webp 1840w" sizes="(max-width: 980px) min(92vw, 920px), min(620px, 920px)"><img src="shots/en/client.png" width="920" height="540" alt="Client page with open projects, monthly amount, contacts and details" data-alt="alt.client" loading="lazy" decoding="async"></picture>
         </button>
       </div>
@@ -481,7 +477,7 @@ html.rv-on .rv.in { opacity: 1; transform: none; }
         <p class="sub" data-i="cat.time.sub">See where your working hours go, without keeping a spreadsheet.</p>
       </div>
       <div class="sc-stage">
-        <button type="button" class="zoom" data-aria="sc.zoom" aria-label="Enlarge screenshot">
+        <button type="button" class="zoom" data-zoom data-aria="sc.zoom" aria-label="Enlarge screenshot">
           <picture data-shot="time"><source type="image/webp" srcset="shots/en/time-720.webp 720w, shots/en/time-1120.webp 1120w, shots/en/time-2240.webp 2240w" sizes="(max-width: 980px) min(92vw, 1120px), min(620px, 1120px)"><img src="shots/en/time.png" width="1120" height="720" alt="Time tracking with live and manual entries and breaks between them" data-alt="alt.time" loading="lazy" decoding="async"></picture>
         </button>
       </div>
@@ -504,7 +500,7 @@ html.rv-on .rv.in { opacity: 1; transform: none; }
         <p class="sub" data-i="cat.team.sub">Managers assign work and see where the day stands. Everyone keeps planning their own day.</p>
       </div>
       <div class="sc-stage">
-        <button type="button" class="zoom" data-aria="sc.zoom" aria-label="Enlarge screenshot">
+        <button type="button" class="zoom" data-zoom data-aria="sc.zoom" aria-label="Enlarge screenshot">
           <picture data-shot="team-permissions"><source type="image/webp" srcset="shots/en/team-permissions-520.webp 520w, shots/en/team-permissions-1040.webp 1040w" sizes="(max-width: 980px) min(92vw, 520px), min(620px, 520px)"><img src="shots/en/team-permissions.png" width="520" height="707" alt="Permissions screen with roles and what managers and members can do" data-alt="alt.team-permissions" loading="lazy" decoding="async"></picture>
         </button>
       </div>
@@ -527,7 +523,7 @@ html.rv-on .rv.in { opacity: 1; transform: none; }
         <p class="sub" data-i="cat.rep.sub">Get answers about time, tasks, projects and clients, and see everything that has a date in one calendar.</p>
       </div>
       <div class="sc-stage">
-        <button type="button" class="zoom" data-aria="sc.zoom" aria-label="Enlarge screenshot">
+        <button type="button" class="zoom" data-zoom data-aria="sc.zoom" aria-label="Enlarge screenshot">
           <picture data-shot="report-open"><source type="image/webp" srcset="shots/en/report-open-720.webp 720w, shots/en/report-open-920.webp 920w, shots/en/report-open-1840.webp 1840w" sizes="(max-width: 980px) min(92vw, 920px), min(620px, 920px)"><img src="shots/en/report-open.png" width="920" height="700" alt="Report builder with period, grouping, a chart and a table" data-alt="alt.report-open" loading="lazy" decoding="async"></picture>
         </button>
       </div>
@@ -548,7 +544,7 @@ html.rv-on .rv.in { opacity: 1; transform: none; }
         <p class="sub" data-i="cat.ai.sub">Bring in what you already have, and hand part of the work to AI or Claude Code. You see everything before it is saved.</p>
       </div>
       <div class="sc-stage">
-        <button type="button" class="zoom" data-aria="sc.zoom" aria-label="Enlarge screenshot">
+        <button type="button" class="zoom" data-zoom data-aria="sc.zoom" aria-label="Enlarge screenshot">
           <picture data-shot="import-columns"><source type="image/webp" srcset="shots/en/import-columns-680.webp 680w, shots/en/import-columns-1360.webp 1360w" sizes="(max-width: 980px) min(92vw, 680px), min(620px, 680px)"><img src="shots/en/import-columns.png" width="680" height="772" alt="Import window matching the columns of a file to Dayloom’s fields" data-alt="alt.import-columns" loading="lazy" decoding="async"></picture>
         </button>
       </div>
@@ -672,8 +668,6 @@ html.rv-on .rv.in { opacity: 1; transform: none; }
   <button type="button" class="x" data-aria="sticky.close" aria-label="Hide the download bar">×</button>
 </div>
 
-<dialog class="lightbox" id="lightbox"><img alt=""><button type="button" class="x" data-aria="sc.close" aria-label="Close">×</button></dialog>
-
 <!--[footer]-->
 <footer class="site">
   <div class="wrap ft">
@@ -716,6 +710,18 @@ html.rv-on .rv.in { opacity: 1; transform: none; }
 <script src="legal/seller.js" defer></script>
 <script src="assets/site.js" defer></script>
 <!--[/footer]-->
+<!--[lightbox]-->
+<dialog class="lightbox" id="lightbox" data-aria="sc.gallery" aria-label="Screenshot gallery">
+  <span class="lb-count" aria-hidden="true"></span>
+  <button type="button" class="lb-btn lb-x" data-aria="sc.close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" data-aria="sc.prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="lb-stage"><img class="lb-img" alt="" decoding="async"></div>
+  <button type="button" class="lb-btn lb-next" data-aria="sc.next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p class="lb-cap" aria-hidden="true"></p>
+  <span class="vh lb-live" aria-live="polite"></span>
+</dialog>
+<script src="assets/lightbox.js" defer></script>
+<!--[/lightbox]-->
 <script>
 /* Site state (free period, payments open) is set in tools/config.json and written by bake.js as classes on <html>. */
 document.addEventListener('DOMContentLoaded', function () {
@@ -770,17 +776,6 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }, grid);
   });
-
-  // Enlarge a screenshot
-  var lb = document.getElementById('lightbox');
-  each('.zoom', function (z) {
-    z.addEventListener('click', function () {
-      var img = z.querySelector('img'), name = z.querySelector('picture').getAttribute('data-shot'), sh = SHOTS[name], full = dir() + name + '-' + sh[2][sh[2].length - 1] + '.webp';
-      if (!lb || typeof lb.showModal !== 'function') { window.open(full, '_blank'); return; }
-      var big = lb.querySelector('img'); big.width = sh[0] * 2; big.height = sh[1] * 2; big.src = full; big.alt = img.alt; lb.showModal();
-    });
-  });
-  if (lb) lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('x')) lb.close(); });
 
   // Category bar: mark the category in view
   var chips = document.querySelectorAll('.chips a');
